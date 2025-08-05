@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ opportunity.title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-5">
+<div class="container">
+    <h2>{{ opportunity.title }}</h2>
+    <p><strong>Description:</strong> {{ opportunity.description }}</p>
+    <p><strong>Deadline:</strong> {{ opportunity.deadline }}</p>
+
+    {% if opportunity.deadline < today %}
+        <div class="alert alert-danger">Registration Closed</div>
+    {% else %}
+        <a href="{{ opportunity.registration_link }}" target="_blank" class="btn btn-success">Register Here</a>
+    {% endif %}
+
+    <br><br>
+    <a href="/" class="btn btn-outline-secondary">Back to List</a>
+</div>
+</body>
+</html>

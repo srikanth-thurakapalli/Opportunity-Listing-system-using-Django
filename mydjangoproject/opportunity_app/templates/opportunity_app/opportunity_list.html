@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Opportunities</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-5">
+<div class="container">
+    <h1 class="mb-4">Available Opportunities</h1>
+
+    <form method="get" class="d-flex gap-2 mb-4">
+        <input type="text" name="q" placeholder="Search by title..." class="form-control" style="max-width:300px;">
+        <select name="sort" class="form-select" style="max-width:200px;">
+            <option value="">Sort by Recently Added</option>
+            <option value="deadline">Sort by Deadline</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Apply</button>
+    </form>
+
+    {% for opp in opportunities %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>{{ opp.title }}</h5>
+                <p>{{ opp.description|truncatewords:25 }}</p>
+                <p><strong>Deadline:</strong> {{ opp.deadline }}</p>
+
+                {% if opp.deadline < today %}
+                    <span class="badge bg-danger">Registration Closed</span>
+                {% else %}
+                    <a href="{{ opp.registration_link }}" target="_blank" class="btn btn-success btn-sm">Register</a>
+                {% endif %}
+
+                <a href="{% url 'opportunity_detail' opp.id %}" class="btn btn-outline-primary btn-sm">Details</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No opportunities found.</p>
+    {% endfor %}
+</div>
+</body>
+</html>
